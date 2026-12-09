@@ -27,6 +27,7 @@ function ApplicationForm({ course, onSubmit }: ApplicationFormProps) {
   const [errors, setErrors] = useState<FormErrors>({})
   const [isSubmitting, setIsSubmitting] = useState(false)
   const [submitStatus, setSubmitStatus] = useState<SubmitStatus>('idle')
+  const [submitError, setSubmitError] = useState('')
   const dateRef = useRef<HTMLSelectElement>(null)
   const emailRef = useRef<HTMLInputElement>(null)
 
@@ -59,11 +60,15 @@ function ApplicationForm({ course, onSubmit }: ApplicationFormProps) {
     }
 
     setSubmitStatus('idle')
+    setSubmitError('')
     setIsSubmitting(true)
     try {
       await onSubmit({ course, date, email: normalizedEmail })
       setSubmitStatus('success')
-    } catch {
+    } catch (error) {
+      setSubmitError(
+        error instanceof Error ? error.message : 'Neznámá chyba Appwrite.',
+      )
       setSubmitStatus('error')
     } finally {
       setIsSubmitting(false)
@@ -158,6 +163,11 @@ function ApplicationForm({ course, onSubmit }: ApplicationFormProps) {
           <p className="submission-error" role="alert">
             Přihlášku se nepodařilo odeslat. Zkontrolujte připojení a zkuste to
             znovu.
+            {import.meta.env.DEV && submitError && (
+              <span className="submission-error__detail">
+                Technický detail: {submitError}
+              </span>
+            )}
           </p>
         )}
 
