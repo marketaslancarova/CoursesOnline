@@ -53,3 +53,59 @@ Zájemce dokáže na detailu kurzu vybrat termín, odeslat objednávku bez regis
 ## **10. Stav projektu**
 
 Předběžný brief vytvořený na základě rozhovoru se zadavatelem a jednoho pilotního rozhovoru se zájemcem o rekvalifikaci. Potřeby dalších zájemců a navržené funkce je nutné ověřit dalším výzkumem.
+
+## 11. Aktuální milník
+Uživatel vybere kurz z nabídky, zvolí termín, zadá email a odešle registraci, aby měl jistotu, že je na kurz přihlášen.
+
+## 12. Povinné stavy
+1. validačních - chybí položka, text pod pole 
+2. načítácích - Odesílám, disabled button.
+3. úspěchu - děkujeme, objednávku jsme přijali
+4. error - opakujte později
+
+
+## 13. Akceptační kritérie
+1.  Klik na „Objednat kurz“ předvyplní kurz ve formuláři
+2. Odešlu bez termínu, zobrazí se chyba u pole a nevytvoří se záznam
+3. Během odeslání je vidět Odesílám a tlačítko nejde stiknout
+4. Po odeslání vznikne 1 řádek v DB
+5. Potvrzení se zobrazí až po uložení
+celý formulář jde vyplnit a odeslat i pomocí jen klávesnice
+
+
+## 14. Definition of Done
+- Všechna akceptační kritérie
+- prázdný i platný formulář je ověřen na veřejné adrese HTTPS
+- Výsledek ověření je zapsán do BACKLOG.md
+
+## 15. Mimo rozsah
+- platba kurzu
+- uživatelský profil
+- notifikace telefon
+- administrace kurzů
+- hlídání volných míst
+
+## 16. Datový kontrakt
+// registrace na kurz
+| Pole | Pravidlo |
+|---|---|
+| $id | vytváří Appwrite automaticky |
+| title | název kurzu – termín (např. „Figma pro začátečníky – 20. 1. 2027“) |
+| contact_email | e-mail ve správném tvaru |
+| status | vždy „submitted“ |
+
+// kurzy
+| Pole | Pravidlo |
+|---|---|
+| $id | vytváří Appwrite automaticky |
+| title | název kurzu – termín (např. „Figma pro začátečníky – 20. 1. 2027“) |
+| description | informace o kurzu, kolik hodin, náplň,  |
+| cena | celková za kurz  |
+| počet míst | maximální kapacita |
+| termín | kdy začíná kurz  |
+
+## 17. Rizika
+ Riziko | Jak ho hlídám |
+|---|---|
+|Appwrite nepovolí zápis (oprávnění, chyba v .env, chybný) | zkontroluju opravnění, zkontroluju tabulky|
+|Pozitivní zpráva dříve než se provede zápis a false positive|počkám na odpověď z BE

@@ -29,7 +29,7 @@ V tomto kroku změním a vytvořím výpis kurzů, ověřím, že se zobrazí 3 
 - Ověření: zobrazí se 3 kurzy (název, popis, cena, počet termínů, tlačítko na zaregistrovat)
 - Riziko: žádné
 - Návrat: git restore .
-- Výsledek: zobrazí se stránka nabízející 3 kurzy, s možností filtrů a search baru
+- Výsledek: //
 
 ### Krok 2 – Výběr kurzu
 - Změna: Objednat kurz - formulář s vybraným kurzem
