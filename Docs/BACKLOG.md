@@ -36,7 +36,7 @@ V tomto kroku změním a vytvořím výpis kurzů, ověřím, že se zobrazí 3 
 - Soubory: //
 - Ověření: po kliknutí je kurz ve formuláři vybrán
 - Riziko: žádné
-- Návrat: vrátit se na commit kroku 1 (Výpis kurzů)
+- Návrat: vrátit se na commit kroku 1 (ea07d90) (Výpis kurzů)
 - Výsledek: //
 
 ### Krok 3 – Validace
