@@ -152,6 +152,16 @@
   font-size: 0.875rem;
 }
 
+.form-field__error {
+  color: #b42318;
+  font-size: 0.875rem;
+  font-weight: 700;
+}
+
+.form-field [aria-invalid='true'] {
+  border-color: #b42318;
+}
+
 .application-form__submit {
   min-height: 48px;
   padding: 10px 16px;
@@ -162,6 +172,11 @@
   font: inherit;
   font-weight: 700;
   cursor: pointer;
+}
+
+.application-form__submit:disabled {
+  cursor: wait;
+  opacity: 0.7;
 }
 
 .application-form__submit:hover {

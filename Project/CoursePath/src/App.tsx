@@ -20,6 +20,10 @@ function App() {
     })
   }
 
+  async function handleApplicationSubmit() {
+    await new Promise((resolve) => window.setTimeout(resolve, 1000))
+  }
+
   return (
     <main className="course-listing">
       <header className="course-listing__header">
@@ -51,7 +55,11 @@ function App() {
           ref={applicationSectionRef}
           tabIndex={-1}
         >
-          <ApplicationForm key={selectedCourse.id} course={selectedCourse} />
+          <ApplicationForm
+            key={selectedCourse.id}
+            course={selectedCourse}
+            onSubmit={handleApplicationSubmit}
+          />
         </section>
       )}
     </main>
