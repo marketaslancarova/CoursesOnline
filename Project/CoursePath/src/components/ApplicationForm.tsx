@@ -17,6 +17,8 @@ type FormErrors = {
   email?: string
 }
 
+type SubmitStatus = 'idle' | 'success' | 'error'
+
 const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
 
 function ApplicationForm({ course, onSubmit }: ApplicationFormProps) {
@@ -24,6 +26,7 @@ function ApplicationForm({ course, onSubmit }: ApplicationFormProps) {
   const [email, setEmail] = useState('')
   const [errors, setErrors] = useState<FormErrors>({})
   const [isSubmitting, setIsSubmitting] = useState(false)
+  const [submitStatus, setSubmitStatus] = useState<SubmitStatus>('idle')
   const dateRef = useRef<HTMLSelectElement>(null)
   const emailRef = useRef<HTMLInputElement>(null)
 
@@ -55,12 +58,31 @@ function ApplicationForm({ course, onSubmit }: ApplicationFormProps) {
       return
     }
 
+    setSubmitStatus('idle')
     setIsSubmitting(true)
     try {
       await onSubmit({ course, date, email: normalizedEmail })
+      setSubmitStatus('success')
+    } catch {
+      setSubmitStatus('error')
     } finally {
       setIsSubmitting(false)
     }
+  }
+
+  if (submitStatus === 'success') {
+    return (
+      <div className="application-form__panel application-form__panel--message">
+        <div className="submission-message" role="status" aria-live="polite">
+          <p className="course-listing__eyebrow">Přihláška přijata</p>
+          <h2 id="application-heading">Děkujeme za přihlášení</h2>
+          <p>
+            Přihláška na kurz {course.title} (termín {date}) byla přijata.
+            Podrobnosti vám pošleme e-mailem.
+          </p>
+        </div>
+      </div>
+    )
   }
 
   return (
@@ -131,6 +153,13 @@ function ApplicationForm({ course, onSubmit }: ApplicationFormProps) {
             </p>
           )}
         </div>
+
+        {submitStatus === 'error' && (
+          <p className="submission-error" role="alert">
+            Přihlášku se nepodařilo odeslat. Zkontrolujte připojení a zkuste to
+            znovu.
+          </p>
+        )}
 
         <button
           type="submit"

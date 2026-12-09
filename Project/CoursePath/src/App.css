@@ -110,6 +110,18 @@
   background: var(--social-bg);
 }
 
+.application-form__panel--message {
+  display: block;
+}
+
+.submission-message {
+  max-width: 720px;
+}
+
+.submission-message h2 {
+  margin: 8px 0 12px;
+}
+
 .application-form__intro h2 {
   margin: 8px 0 12px;
 }
@@ -160,6 +172,14 @@
 
 .form-field [aria-invalid='true'] {
   border-color: #b42318;
+}
+
+.submission-error {
+  padding: 12px 16px;
+  border-left: 4px solid #b42318;
+  color: #b42318;
+  background: var(--bg);
+  font-weight: 700;
 }
 
 .application-form__submit {
