@@ -1,105 +1,55 @@
-# BRIEF – Nápadník
+# **UX Brief: Online prodej rekvalifikačních kurzů**
 
-> Vzorový brief pro lekci 22. Projekt je ilustrativní – studenti si podle něj
-> upraví brief svého vlastního projektu.
+**Typ projektu:** UX/UI design – návrh webové služby
 
-## 1. O projektu
+**Pracovní název:** CourseOnline
 
-**Nápadník** je jednoduchá webová služba, přes kterou studenti kurzu anonymně
-posílají nápady na zlepšení výuky. Lektor si nápady prochází v Appwrite Console.
+## **1. Kontext projektu**
 
-**Problém:** Studenti mají nápady, ale nechtějí je říkat nahlas před třídou
-a e-mail jim přijde zbytečně formální. Nápady se proto ztrácejí.
+Malý vzdělávací subjekt prodává krátké rekvalifikační kurzy (např. Základy účetnictví, Online marketing, Správa sociálních sítí). Zájemci se dnes o kurzech dozvídají z PDF letáků a jednoduché webové stránky bez možnosti objednávky. Kurzy si objednávají telefonicky nebo e-mailem, organizátor jim posílá pokyny k platbě ručně a objednávky si zapisuje do tabulky.
 
-**Cíl služby:** Umožnit studentovi odeslat nápad do 30 sekund, bez přihlášení,
-a dát mu jasnou jistotu, že nápad dorazil.
+## **2. Cílová skupina**
 
-## 2. Cílový uživatel
+Dospělí lidé, kteří uvažují o změně profese nebo si chtějí doplnit kvalifikaci a jsou ochotní si kurz zaplatit. Věk přibližně 25–55 let, různá úroveň digitálních dovedností, na web přicházejí nejčastěji z mobilu. Nechtějí si zakládat účet a neznají odborné pojmy z oblasti vzdělávání (např. „akreditace MPSV“).
 
-Student kurzu, který otevírá Nápadník poprvé, na notebooku nebo mobilu.
-Zná základní práci s webem, nezná strukturu aplikace a nechce se registrovat.
+## **3. Problém uživatele**
 
-## 3. Hlavní scénář
+Zájemce nemá na jednom místě přehled o kurzech, jejich obsahu, ceně a termínech. Kurz si nemůže koupit online, objednávku musí řešit telefonicky nebo e-mailem a nemá jistotu, že objednávka dorazila a co bude následovat.
 
-1. Uživatel otevře veřejnou adresu Nápadníku.
-2. Do pole „Váš nápad“ napíše krátký text.
-3. Klikne na „Odeslat nápad“.
-4. Uvidí potvrzení, že nápad byl přijat.
+## **4. Cíl projektu**
 
-**Pozorovatelný úspěch:** Po odeslání se zobrazí potvrzení a v Appwrite
-vznikne právě jeden nový záznam se stavem `submitted`.
+Navrhnout web, na kterém si zájemce najde vhodný rekvalifikační kurz, vybere termín a bez registrace si kurz objedná. Po odeslání dostane jasné potvrzení objednávky a informaci, jak bude probíhat platba.
 
----
+## **5. Předpokládaný způsob použití**
 
-## 4. Current milestone (aktuální milník)
+Zájemce otevře web, prohlédne si nabídku kurzů a otevře detail vybraného kurzu. Přečte si popis, délku, formu a cenu kurzu, vybere termín, vyplní e-mail a kurz objedná. Po odeslání vidí shrnutí objednávky. Organizátor si objednávky prochází v administraci a posílá zájemci pokyny k platbě.
 
-**Main flow:** Uživatel napíše nápad a odešle formulář, aby se nápad uložil
-a on dostal potvrzení, že dorazil.
+## **6. Předpokládané funkce**
 
-**Required states:**
-- **validation error** – prázdné pole; pod polem text „Napište prosím svůj nápad.“,
-  nic se neodesílá
-- **loading** – tlačítko ukazuje „Odesílám…“ a nejde stisknout znovu
-- **success** – zpráva „Děkujeme, váš nápad jsme přijali.“
+Přehled nabízených kurzů s cenou.
 
-**Acceptance criteria:**
-1. Prázdné pole zobrazí validační chybu a nevytvoří žádný záznam.
-2. Vyplněné pole během odesílání viditelně zobrazí načítání.
-3. Po úspěšném odeslání vznikne právě jeden nový řádek v tabulce `items`.
-4. Nový řádek má neprázdný `title` a `status` je přesně `submitted`.
-5. Potvrzení se zobrazí až po potvrzeném uložení, ne dřív.
-6. Formulář jde vyplnit a odeslat pouze klávesnicí.
+Detail kurzu s popisem, délkou, formou, cenou a termíny.
 
-**Definition of done:**
-- všechna kritéria přijetí prošla,
-- prázdná i platná cesta jsou ověřené na publikované HTTPS adrese,
-- `git diff` zkontrolován, v commitu nejsou tajné hodnoty ani `.env`,
-- výsledek ověření je zapsaný v BACKLOG.md.
+Objednávka kurzu na vybraný termín bez registrace.
 
-## 5. Mimo rozsah (scope freeze)
+Potvrzení a shrnutí objednávky.
 
-Tyto věci **v aktuálním milníku neděláme**. Nápady zapisujeme do BACKLOG.md.
+Ukládání objednávek pro organizátora.
 
-- přihlášení a uživatelské účty
-- zobrazení seznamu nápadů pro studenty
-- hlasování o nápadech
-- úprava a mazání nápadů
-- kategorie a štítky
-- nový vizuální design a animace
+Online platba kartou (v pozdější verzi).
 
-## 6. Datový kontrakt
+## **7. Rozsah projektu**
 
-| Pole | Typ | Pravidlo |
-|---|---|---|
-| `$id` | text | Vytváří Appwrite, neprázdný a jedinečný |
-| `title` | text | Neprázdný text nápadu |
-| `status` | text | Po úspěšném odeslání přesně `submitted` |
+První verze se zaměří na hlavní scénář: detail kurzu a odeslání objednávky na termín. Online platba kartou je plánovaná pro další milník. Vyhledávání a filtrování kurzů, uživatelské účty, automatické e-maily, slevové kódy, zobrazení počtu volných míst a administrace kurzů nejsou zatím potvrzenými požadavky.
 
-- Databáze a tabulka: Appwrite, tabulka `items`.
-- Jeden úspěšný odeslaný formulář = právě jeden nový řádek.
-- Klient používá jen veřejné hodnoty z `.env`: `VITE_APPWRITE_ENDPOINT`,
-  `VITE_APPWRITE_PROJECT_ID`, `VITE_APPWRITE_DATABASE_ID`, `VITE_APPWRITE_TABLE_ID`.
-- Žádný serverový API klíč v klientu, v `.env` ani v repozitáři.
-- Testovací data jen syntetická, např. „Demo nápad“.
+## **8. Omezení a rizika**
 
-## 7. Rizika
+Formulář pracuje s e-mailem, tedy s osobním údajem. Před spuštěním je nutné vyřešit informaci o zpracování osobních údajů, obchodní podmínky a souhlas s nimi. Online platba vyžaduje platební bránu a nesmí se řešit ukládáním platebních údajů v aplikaci. Údaje o kurzech, cenách a termínech zadává organizátor ručně. Bez zobrazení volných míst si zájemce může objednat plně obsazený termín.
 
-- Dvojklik na „Odeslat nápad“ může vytvořit dva záznamy → ověřit, že tlačítko
-  je při načítání neaktivní.
-- Oprávnění tabulky `items` nemusí povolit zápis anonymnímu uživateli → ověřit
-  v Appwrite Console před implementací.
-- Uživatel může do pole vložit osobní údaje → v textu u pole upozornit, ať je nevkládá.
+## **9. Kritérium úspěchu**
 
-## 8. Nejbližší ověřitelný krok
+Zájemce dokáže na detailu kurzu vybrat termín, odeslat objednávku bez registrace a po odeslání vidí shrnutí objednávky s názvem kurzu, termínem, cenou a informací o platbě. Objednávka je uložená a organizátor ji najde.
 
-**V tomto kroku změním:** chování formuláře při prázdném poli.
-**Ověřím:** po odeslání prázdného pole se zobrazí „Napište prosím svůj nápad.“
-a v tabulce `items` nevznikne žádný řádek.
-**Nebudu měnit:** vzhled stránky, ukládání do Appwrite ani nic z části Mimo rozsah.
+## **10. Stav projektu**
 
-## 9. Související soubory
-
-- **DESIGN.md** – flow, stavy, texty a návrhová rozhodnutí
-- **AGENTS.md** – pravidla pro Codex
-- **BACKLOG.md** – pořadí práce, plán kroků, blokéry
-- **evidence-map.md** – důkazy pro case study
+Předběžný brief vytvořený na základě rozhovoru se zadavatelem a jednoho pilotního rozhovoru se zájemcem o rekvalifikaci. Potřeby dalších zájemců a navržené funkce je nutné ověřit dalším výzkumem.
