@@ -1,7 +1,10 @@
 import { useRef, useState } from 'react'
-import ApplicationForm from './components/ApplicationForm'
+import ApplicationForm, {
+  type ApplicationData,
+} from './components/ApplicationForm'
 import CourseCard from './components/CourseCard'
 import { courses } from './data/courses'
+import { createApplication } from './lib/applications'
 import './App.css'
 
 function App() {
@@ -20,8 +23,12 @@ function App() {
     })
   }
 
-  async function handleApplicationSubmit() {
-    await new Promise((resolve) => window.setTimeout(resolve, 1000))
+  async function handleApplicationSubmit(data: ApplicationData) {
+    await createApplication({
+      courseTitle: data.course.title,
+      date: data.date,
+      email: data.email,
+    })
   }
 
   return (
