@@ -2,6 +2,7 @@ import type { Course } from '../data/courses'
 
 type CourseCardProps = {
   course: Course
+  onSelect: (courseId: string) => void
 }
 
 const priceFormatter = new Intl.NumberFormat('cs-CZ', {
@@ -16,7 +17,7 @@ function formatTermCount(count: number) {
   return `${count} termínů`
 }
 
-function CourseCard({ course }: CourseCardProps) {
+function CourseCard({ course, onSelect }: CourseCardProps) {
   const headingId = `course-${course.id}`
 
   return (
@@ -37,7 +38,12 @@ function CourseCard({ course }: CourseCardProps) {
         </div>
       </dl>
 
-      <button type="button" className="course-card__button">
+      <button
+        type="button"
+        className="course-card__button"
+        aria-controls="application-form"
+        onClick={() => onSelect(course.id)}
+      >
         Objednat kurz
       </button>
     </article>

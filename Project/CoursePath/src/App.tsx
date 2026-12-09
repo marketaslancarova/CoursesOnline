@@ -1,8 +1,25 @@
+import { useRef, useState } from 'react'
+import ApplicationForm from './components/ApplicationForm'
 import CourseCard from './components/CourseCard'
 import { courses } from './data/courses'
 import './App.css'
 
 function App() {
+  const [selectedCourseId, setSelectedCourseId] = useState<string | null>(null)
+  const applicationSectionRef = useRef<HTMLElement>(null)
+  const selectedCourse = courses.find((course) => course.id === selectedCourseId)
+
+  function handleCourseSelect(courseId: string) {
+    setSelectedCourseId(courseId)
+    window.requestAnimationFrame(() => {
+      applicationSectionRef.current?.focus()
+      applicationSectionRef.current?.scrollIntoView({
+        behavior: 'smooth',
+        block: 'start',
+      })
+    })
+  }
+
   return (
     <main className="course-listing">
       <header className="course-listing__header">
@@ -18,9 +35,25 @@ function App() {
           Nabídka kurzů
         </h2>
         {courses.map((course) => (
-          <CourseCard key={course.id} course={course} />
+          <CourseCard
+            key={course.id}
+            course={course}
+            onSelect={handleCourseSelect}
+          />
         ))}
       </section>
+
+      {selectedCourse && (
+        <section
+          id="application-form"
+          className="application-section"
+          aria-labelledby="application-heading"
+          ref={applicationSectionRef}
+          tabIndex={-1}
+        >
+          <ApplicationForm key={selectedCourse.id} course={selectedCourse} />
+        </section>
+      )}
     </main>
   )
 }
